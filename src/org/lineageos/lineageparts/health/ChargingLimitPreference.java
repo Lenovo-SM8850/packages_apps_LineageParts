@@ -90,7 +90,7 @@ public class ChargingLimitPreference extends SliderPreference
     }
 
     private void updateValue(final int value) {
-        if (value > 0 && mChargingLimitValue != null) {
+        if (mChargingLimitValue != null) {
             mChargingLimitValue.setText(
                     getContext().getString(R.string.charging_control_limit_summary, value));
         }
