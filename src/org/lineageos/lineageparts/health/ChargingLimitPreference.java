@@ -25,6 +25,8 @@ public class ChargingLimitPreference extends SliderPreference
         implements Slider.OnSliderTouchListener {
     private static final String TAG = ChargingLimitPreference.class.getSimpleName();
 
+    private final int mMinLimit;
+
     private Slider mSlider;
 
     private TextView mChargingLimitValue;
@@ -35,6 +37,8 @@ public class ChargingLimitPreference extends SliderPreference
         super(context, attrs);
 
         mHealthInterface = HealthInterface.getInstance(context);
+        mMinLimit = context.getResources().getInteger(
+                org.lineageos.platform.internal.R.integer.config_chargingControlLimitMin);
     }
 
     @Override
@@ -49,12 +53,10 @@ public class ChargingLimitPreference extends SliderPreference
         mSlider.setLabelBehavior(LabelFormatter.LABEL_FLOATING);
         mSlider.setStepSize(1);
         mSlider.setTickVisible(false);
-        mSlider.setValueFrom(70);
+        mSlider.setValueFrom(mMinLimit);
         mSlider.setValueTo(100);
 
-        int currLimit = getSetting();
-        mSlider.setValue(clamp(currLimit));
-        updateValue(currLimit);
+        setValue(getSetting());
     }
 
     @Override
@@ -76,9 +78,9 @@ public class ChargingLimitPreference extends SliderPreference
         updateValue(value);
     }
 
-    // Bypass charging can hold the limit under 70 for a while; Slider throws on it.
-    private static float clamp(final int value) {
-        return Math.max(70, Math.min(100, value));
+    // Bypass charging can hold the limit under the minimum for a while; Slider throws on it.
+    private float clamp(final int value) {
+        return Math.max(mMinLimit, Math.min(100, value));
     }
 
     protected int getSetting() {
@@ -91,8 +93,8 @@ public class ChargingLimitPreference extends SliderPreference
 
     private void updateValue(final int value) {
         if (mChargingLimitValue != null) {
-            mChargingLimitValue.setText(
-                    getContext().getString(R.string.charging_control_limit_summary, value));
+            mChargingLimitValue.setText(getContext().getString(
+                    R.string.charging_control_limit_summary, value));
         }
     }
 }
