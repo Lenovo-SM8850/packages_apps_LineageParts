@@ -43,3 +43,12 @@
     public static ** SEARCH_INDEX_DATA_PROVIDER;
     public static ** SUMMARY_PROVIDER;
 }
+
+# PartInfo is parcelled to Settings, keep its layout untouched
+-keep class lineageos.preference.PartInfo { *; }
+
+# lineage-sdk parcelables cross process boundaries against the unoptimized
+# platform copy (LiveDisplayConfig, HSIC, DisplayMode, Profile, ...), keep
+# them identical to it
+-keep class lineageos.** implements android.os.Parcelable { *; }
+-keep class lineageos.** implements android.os.Parcelable$Creator { *; }
