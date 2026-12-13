@@ -70,8 +70,8 @@ public class DisplayRotation extends SettingsPreferenceFragment {
         boolean allowAllRotations = getResources().getBoolean(
                 com.android.internal.R.bool.config_allowAllRotations);
         int defaultMode = allowAllRotations
-                ? ROTATION_0_MODE | ROTATION_90_MODE | ROTATION_270_MODE
-                : ROTATION_0_MODE | ROTATION_90_MODE | ROTATION_180_MODE | ROTATION_270_MODE;
+                ? ROTATION_0_MODE | ROTATION_90_MODE | ROTATION_180_MODE | ROTATION_270_MODE
+                : ROTATION_0_MODE | ROTATION_90_MODE | ROTATION_270_MODE;
         int mode = Settings.System.getIntForUser(getContentResolver(),
                 Settings.System.ACCELEROMETER_ROTATION_ANGLES,
                 defaultMode, UserHandle.USER_CURRENT);
