@@ -53,7 +53,7 @@ public class ChargingLimitPreference extends SliderPreference
         mSlider.setValueTo(100);
 
         int currLimit = getSetting();
-        mSlider.setValue(currLimit);
+        mSlider.setValue(clamp(currLimit));
         updateValue(currLimit);
     }
 
@@ -71,9 +71,14 @@ public class ChargingLimitPreference extends SliderPreference
 
     public void setValue(final int value) {
         if (mSlider != null) {
-            mSlider.setValue(value);
+            mSlider.setValue(clamp(value));
         }
         updateValue(value);
+    }
+
+    // Bypass charging can hold the limit under 70 for a while; Slider throws on it.
+    private static float clamp(final int value) {
+        return Math.max(70, Math.min(100, value));
     }
 
     protected int getSetting() {
