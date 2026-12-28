@@ -5,7 +5,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="lineageparts_title">Ustawienia Evolution X</string>
+    <string name="lineageparts_title">Ustawienia Synkaeon</string>
     <!-- Generic stuff used everywhere -->
     <string name="loading">Ładowanie\u2026</string>
     <string name="dlg_ok">OK</string>
@@ -484,11 +484,11 @@
                  <b>Ostatnia aktualizacja:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <!-- Anonymous Statistics #Lineage -->
     <!-- About device screen, list item title. Takes the user to the screen about opting in or out of anonymous statistics. -->
-    <string name="anonymous_statistics_title">Statystyki Evolution X</string>
-    <string name="anonymous_statistics_summary">Pomóż nam ulepszyć Evolution X, decydując się na anonimowe raportowanie statystyk</string>
+    <string name="anonymous_statistics_title">Statystyki Synkaeon</string>
+    <string name="anonymous_statistics_summary">Pomóż nam ulepszyć Synkaeon, decydując się na anonimowe raportowanie statystyk</string>
     <string name="anonymous_statistics_warning_title">Informacje</string>
-    <string name="anonymous_statistics_warning">Wybranie opcji statystyk Evolution X umożliwi przesyłanie danych nieosobowych do
-programistów Evolution X w celu śledzenia unikalnych instalacji na różnych urządzeniach. Przesłane informacje zawierają unikalny identyfikator,
+    <string name="anonymous_statistics_warning">Wybranie opcji statystyk Synkaeon umożliwi przesyłanie danych nieosobowych do
+programistów Synkaeon w celu śledzenia unikalnych instalacji na różnych urządzeniach. Przesłane informacje zawierają unikalny identyfikator,
 który nie narusza prywatności ani danych osobowych. Dane są przesyłane podczas każdego uruchomienia.\n\nAby zobaczyć przykład przesyłanych danych, naciśnij na Podgląd danych.</string>
     <string name="enable_reporting_title">Włącz raportowanie</string>
     <string name="preview_data_title">Podgląd danych</string>
@@ -587,7 +587,7 @@ który nie narusza prywatności ani danych osobowych. Dane są przesyłane podcz
     <string name="trust_feature_security_patches_value_new">Aktualne</string>
     <string name="trust_feature_security_patches_value_medium">Nieaktualne od kilku miesięcy</string>
     <string name="trust_feature_security_patches_value_old">Nieaktualne</string>
-    <string name="trust_feature_security_patches_explain">Google we współpracy z dostawcami układów procesorów co miesiąc publikuje poprawki zabezpieczeń, które usuwają luki, które mogą zostać wykorzystane przez złośliwe aplikacje do obejścia ograniczeń bezpieczeństwa i spowodowania trwałego uszkodzenia urządzenia. Poprawki udostępniane przez Google są instalowane co miesiąc na wszystkich obsługiwanych urządzeniach, ale poprawki do zastrzeżonego kodu mogą być stosowane wyłącznie przez producenta urządzenia. Aby zapewnić bezpieczeństwo urządzenia, upewnij się, że kompilacja Evolution X jest zawsze aktualna, a (jeśli dotyczy) upewnij się, że obraz od dostawcy jest zaktualizowany do najnowszej wersji zalecanej przez Evolution X.</string>
+    <string name="trust_feature_security_patches_explain">Google we współpracy z dostawcami układów procesorów co miesiąc publikuje poprawki zabezpieczeń, które usuwają luki, które mogą zostać wykorzystane przez złośliwe aplikacje do obejścia ograniczeń bezpieczeństwa i spowodowania trwałego uszkodzenia urządzenia. Poprawki udostępniane przez Google są instalowane co miesiąc na wszystkich obsługiwanych urządzeniach, ale poprawki do zastrzeżonego kodu mogą być stosowane wyłącznie przez producenta urządzenia. Aby zapewnić bezpieczeństwo urządzenia, upewnij się, że kompilacja Synkaeon jest zawsze aktualna, a (jeśli dotyczy) upewnij się, że obraz od dostawcy jest zaktualizowany do najnowszej wersji zalecanej przez Synkaeon.</string>
     <string name="trust_feature_encryption">Szyfrowanie</string>
     <string name="trust_feature_encryption_value_enabled">Włączone</string>
     <string name="trust_feature_encryption_value_nolock">Wymaga zabezpieczonego ekranu blokady</string>
