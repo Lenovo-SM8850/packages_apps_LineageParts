@@ -9,6 +9,7 @@ import static lineageos.health.HealthInterface.MODE_AUTO;
 import static lineageos.health.HealthInterface.MODE_LIMIT;
 import static lineageos.health.HealthInterface.MODE_MANUAL;
 
+import android.app.AlarmManager;
 import android.content.Context;
 import android.content.res.Resources;
 import android.net.Uri;
@@ -155,7 +156,10 @@ public class ChargingControlSettings extends SettingsPreferenceFragment implemen
 
         switch (chargingControlMode) {
             case MODE_AUTO:
-                summary = res.getString(R.string.charging_control_mode_auto_summary);
+                summary = res.getString(requireContext().getSystemService(AlarmManager.class)
+                        .getNextAlarmClock() == null
+                        ? R.string.charging_control_mode_auto_no_alarm_summary
+                        : R.string.charging_control_mode_auto_summary);
                 break;
             case MODE_MANUAL:
                 summary = res.getString(R.string.charging_control_mode_custom_summary);
