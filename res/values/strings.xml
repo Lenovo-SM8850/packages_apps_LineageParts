@@ -107,23 +107,23 @@
     <string name="accessories_bluetooth_required_message">%s connects over Bluetooth. Turn on Bluetooth to use it.</string>
     <string name="accessories_bluetooth_required_turn_on">Turn on</string>
     <string name="accessories_bluetooth_off_title">Bluetooth is off</string>
-    <string name="accessories_bluetooth_off_message">No action has been taken. %s won\'t connect until Bluetooth is turned on.</string>
+    <string name="accessories_bluetooth_off_message">Couldn\'t turn on Bluetooth. %s won\'t connect until it\'s on.</string>
 
     <!-- Charging control settings -->
     <string name="charging_control_title">Charging control</string>
     <string name="charging_control_enable_title">Enable charging control</string>
     <string name="charging_control_mode_title">Charging mode</string>
     <string name="charging_control_mode_auto_title">Automatic schedule</string>
-    <string name="charging_control_mode_auto_summary">Automatically determine when to start charging based on alarms set</string>
+    <string name="charging_control_mode_auto_summary">Finishes charging around the time of your next alarm</string>
     <string name="charging_control_mode_auto_no_alarm_summary">Set an alarm to use this schedule</string>
     <string name="charging_control_mode_custom_title">Custom schedule</string>
     <string name="charging_control_mode_custom_summary">Set a target time to full charge</string>
     <string name="charging_control_mode_limit_title">Limit charging</string>
     <string name="charging_control_mode_limit_summary">Limit charging to a certain percentage</string>
     <string name="charging_control_start_time_title">Start time</string>
-    <string name="charging_control_start_time_summary">Charging control activates when you start charging after %s</string>
+    <string name="charging_control_start_time_summary">Charging control is active from %s</string>
     <string name="charging_control_target_time_title">Target time to full charge</string>
-    <string name="charging_control_target_time_summary">Battery will be fully charged by %s</string>
+    <string name="charging_control_target_time_summary">Aims to be fully charged by %s</string>
     <string name="charging_control_limit_title">Limit</string>
     <string name="charging_control_limit_summary">Current limit: %d%%</string>
 
@@ -135,7 +135,7 @@
     <string name="battery_light_list_title">Colors</string>
     <string name="battery_light_low_color_title">Battery low</string>
     <string name="battery_light_medium_color_title">Charging</string>
-    <string name="battery_light_full_color_title">Fully charged</string>
+    <string name="battery_light_full_color_title">90% and above</string>
     <string name="battery_light_brightness_normal" translatable="false">@string/light_brightness_normal</string>
     <string name="battery_light_brightness_zen" translatable="false">@string/light_brightness_zen</string>
 
@@ -332,8 +332,8 @@
     <string name="profile_action_disable">Turn off</string>
     <string name="profile_action_enable">Turn on</string>
 
-    <string name="profile_trigger_a2dp_connect">On A2DP connect</string>
-    <string name="profile_trigger_a2dp_disconnect">On A2DP disconnect</string>
+    <string name="profile_trigger_a2dp_connect">On media audio connect</string>
+    <string name="profile_trigger_a2dp_disconnect">On media audio disconnect</string>
 
     <string name="profile_tabs_wifi">Wi\u2011Fi</string>
     <string name="profile_tabs_bluetooth">Bluetooth</string>
@@ -708,7 +708,7 @@
     <string name="trust_feature_encryption_explain">Encrypting your device prevents access to your data when your phone is not booted into Android. This is particularly important if your phone is stolen, as it prevents people from reading your messages, contacts, and other private information without your password.\nTo make the encryption more effective you need to set a secure lock screen password.</string>
     <string name="trust_category_tools">Privacy</string>
     <string name="trust_notification_alerts_title">Security alerts</string>
-    <string name="trust_warnings_alerts_intro">You can select the security issues you want to be warned about. For your safety, it is recommended to enable all alerts</string>
+    <string name="trust_warnings_alerts_intro">Turning off an alert doesn\'t fix the issue it warns about</string>
     <string name="trust_warnings_selinux">SELinux status</string>
     <string name="trust_warnings_keys">Build signature</string>
     <string name="trust_restrict_usb_title">Restrict USB</string>
