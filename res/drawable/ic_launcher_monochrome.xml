@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.2385"
+        android:scaleY="0.2385"
+        android:translateX="27"
+        android:translateY="38.50">
+        <path
+            android:fillType="evenOdd"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M102.51 0L74.03 23.16L63.09 64.19L66.85 69.23L0 130L132.05 130L160.41 107.64L170.24 70.74L170.24 64.02L164.55 56.27L226.46 0ZM216.02 4.02L159.04 55.74L166.05 65.38L166.05 70.37L156.81 105.21L130.60 125.81L10.72 125.81L72.39 69.84L67.57 63.20L77.58 25.36L104.01 4.02ZM107.74 14.93L87.43 30.93L79.46 60.85L91.02 76.92L103.47 76.92L117.42 52.91L109.55 52.91L113.32 39.03L161.25 39.03L187.80 14.93ZM126.32 52.91L112.33 76.92L125.03 76.92L121.21 90.89L65.28 90.89L38.73 114.98L126.92 114.98L147.20 99L155.22 68.93L143.57 52.91Z" />
+    </group>
+</vector>
