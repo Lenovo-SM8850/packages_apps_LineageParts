@@ -184,7 +184,6 @@
     <string name="backlight_summary_disabled">முடக்கப்பட்டது</string>
     <string name="backlight_summary_enabled">இயக்கப்பட்டது</string>
     <string name="navigation_bar_category">வழிசெல்லுதல் பட்டி</string>
-    <string name="navigation_bar_enable_taskbar_title">பணிப்பட்டியைச் செயற்படுத்துக</string>
     <string name="navigation_bar_edge_long_swipe_title">விளிம்பு நீண்ட தேய்த்தல் செயல்</string>
     <string name="power_menu_title">ஆற்றல் பட்டியல்</string>
     <string name="power_menu_items_title">ஆற்றல் பட்டி உருப்படிகள்</string>

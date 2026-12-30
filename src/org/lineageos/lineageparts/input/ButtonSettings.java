@@ -12,8 +12,10 @@ import static com.android.systemui.shared.recents.utilities.Utilities.isLargeScr
 
 import static org.lineageos.internal.util.DeviceKeysConstants.*;
 
+import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.om.IOverlayManager;
 import android.content.res.Resources;
@@ -96,7 +98,11 @@ public class ButtonSettings extends SettingsPreferenceFragment
     private static final String KEY_CLICK_PARTIAL_SCREENSHOT =
             "click_partial_screenshot";
     private static final String KEY_SWAP_CAPACITIVE_KEYS = "swap_capacitive_keys";
-    private static final String KEY_ENABLE_TASKBAR = "enable_taskbar";
+    private static final String KEY_RELATED_SETTINGS = "related_settings";
+    private static final String KEY_TASKBAR_SETTINGS = "taskbar_settings";
+
+    private static final String ACTION_TASKBAR_SETTINGS =
+            "com.android.launcher3.action.TASKBAR_SETTINGS";
 
     private static final String CATEGORY_POWER = "power_key";
     private static final String CATEGORY_HOME = "home_key";
@@ -132,7 +138,6 @@ public class ButtonSettings extends SettingsPreferenceFragment
     private SwitchPreferenceCompat mHomeAnswerCall;
     private ListPreference mTorchLongPressPowerTimeout;
     private SwitchPreferenceCompat mSwapCapacitiveKeys;
-    private SwitchPreferenceCompat mEnableTaskbar;
 
     private PreferenceCategory mNavigationPreferencesCat;
 
@@ -433,16 +438,10 @@ public class ButtonSettings extends SettingsPreferenceFragment
             mSwapCapacitiveKeys.setDependency(KEY_DISABLE_NAV_KEYS);
         }
 
-        mEnableTaskbar = findPreference(KEY_ENABLE_TASKBAR);
-        if (mEnableTaskbar != null) {
-            if (!isLargeScreen(requireContext()) || !hasNavigationBar()) {
-                mNavigationPreferencesCat.removePreference(mEnableTaskbar);
-            } else {
-                mEnableTaskbar.setOnPreferenceChangeListener(this);
-                mEnableTaskbar.setChecked(LineageSettings.System.getInt(resolver,
-                        LineageSettings.System.ENABLE_TASKBAR,
-                        isLargeScreen(requireContext()) ? 1 : 0) == 1);
-            }
+        if (isTaskbarSettingsAvailable(requireContext())) {
+            findPreference(KEY_TASKBAR_SETTINGS).setIntent(getTaskbarSettings(requireContext()));
+        } else {
+            prefScreen.removePreference(findPreference(KEY_RELATED_SETTINGS));
         }
     }
 
@@ -474,6 +473,20 @@ public class ButtonSettings extends SettingsPreferenceFragment
                 (incallHomeBehavior == LineageSettings.Secure.RING_HOME_BUTTON_BEHAVIOR_ANSWER);
             mHomeAnswerCall.setChecked(homeButtonAnswersCall);
         }
+    }
+
+    /** The launcher shows the taskbar and has its settings. */
+    private static Intent getTaskbarSettings(Context context) {
+        final ComponentName recents = ComponentName.unflattenFromString(context.getString(
+                com.android.internal.R.string.config_recentsComponentName));
+        return recents == null ? null
+                : new Intent(ACTION_TASKBAR_SETTINGS).setPackage(recents.getPackageName());
+    }
+
+    private static boolean isTaskbarSettingsAvailable(Context context) {
+        final Intent intent = getTaskbarSettings(context);
+        return intent != null && isLargeScreen(context) && hasNavigationBar()
+                && context.getPackageManager().resolveActivity(intent, 0) != null;
     }
 
     private KeyActionListPreference initActionList(String key, String setting,
@@ -519,10 +532,6 @@ public class ButtonSettings extends SettingsPreferenceFragment
             return true;
         } else if (preference == mSwapCapacitiveKeys) {
             mHardware.set(LineageHardwareManager.FEATURE_KEY_SWAP, (Boolean) newValue);
-            return true;
-        } else if (preference == mEnableTaskbar) {
-            LineageSettings.System.putInt(getContentResolver(),
-                    LineageSettings.System.ENABLE_TASKBAR, ((Boolean) newValue) ? 1 : 0);
             return true;
         }
         return false;
@@ -825,8 +834,8 @@ public class ButtonSettings extends SettingsPreferenceFragment
                 result.add(KEY_BUTTON_BACKLIGHT);
             }
 
-            if (!isLargeScreen(context) || !hasNavigationBar()) {
-                result.add(KEY_ENABLE_TASKBAR);
+            if (!isTaskbarSettingsAvailable(context)) {
+                result.add(KEY_TASKBAR_SETTINGS);
             }
 
             if (hasNavigationBar()) {

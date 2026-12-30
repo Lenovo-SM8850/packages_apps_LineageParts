@@ -214,7 +214,6 @@
     <string name="swap_capacitive_keys_title">Toxunaqlı düymələri dəyişdirin</string>
     <string name="swap_capacitive_keys_summary">Ən son tətbiqlər və geri düymələrinin yerini dəyişdir</string>
     <string name="navigation_bar_category">Naviqasiya çubuğu</string>
-    <string name="navigation_bar_enable_taskbar_title">Tapşırıq çubuğunu fəallaşdır</string>
     <string name="navigation_bar_left_summary">Üfüqi rejimdə ekranın sol tərəfinə naviqasiya çubuğu yerləşdirir</string>
     <string name="navigation_bar_back_long_press_title">Geri düyməsinə uzun basma</string>
     <string name="navigation_bar_home_long_press_title">Ana ekran düyməsinə uzun basma</string>

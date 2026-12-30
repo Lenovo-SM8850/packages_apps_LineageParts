@@ -35,6 +35,7 @@ android_app {
         "androidx.recyclerview_recyclerview",
         "jsr305",
         "org.lineageos.platform.internal",
+        "SettingsLibCategory",
         "SettingsLibPreference",
         "SystemUISharedLib",
         "LineagePreferenceLib",
